@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clase a Clase</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <section id="loginSection" class="login-container">
+
+        <div class="login-card">
+
+            <h1>Clase a Clase</h1>
+
+            <p>Sistema de gestión académica</p>
+
+            <form id="loginForm">
+
+                <label for="loginCorreo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="loginCorreo"
+                    placeholder="correo@gmail.com"
+                    required
+                >
+
+                <label for="loginPassword">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Ingrese su contraseña"
+                    required
+                >
+
+                <button type="submit">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <div class="usuarios-demo">
+
+                <p>
+                    <strong>Usuarios de prueba:</strong>
+                </p>
+
+                <p>
+                    Director: director@gmail.com
+                </p>
+
+                <p>
+                    Profesor: profesor@gmail.com
+                </p>
+
+                <p>
+                    Contraseña: 123456
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="appSection" class="app-container ocultar">
+
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>CLASE A CLASE</h2>
+            </div>
+
+            <nav>
+
+                <button onclick="mostrarVista('dashboard')">
+                    Inicio
+                </button>
+
+                <button
+                    id="btnMaterias"
+                    onclick="mostrarVista('materias')"
+                >
+                    Materias
+                </button>
+
+                <button
+                    id="btnProfesores"
+                    onclick="mostrarVista('profesores')"
+                >
+                    Profesores
+                </button>
+
+                <button onclick="mostrarVista('itinerario')">
+                    Itinerario
+                </button>
+
+                <button onclick="cerrarSesion()">
+                    Cerrar sesión
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <main class="contenido">
+
+            <header>
+
+                <h1 id="tituloVista">
+                    Inicio Bienvenido
+                </h1>
+
+                <div id="usuarioInfo"></div>
+
+            </header>
+
+
+
+            <section id="dashboard" class="vista">
+
+                <div class="dashboard-hero">
+
+                    <div class="hero-text">
+
+                        <span class="hero-etiqueta">
+                            PLATAFORMA ACADÉMICA
+                        </span>
+
+                        <h2 id="mensajeBienvenida">
+                            ¡Bienvenido!
+                        </h2>
+
+                        <p>
+                            Organiza tus materias, administra tus clases
+                            y lleva el control de tu actividad académica.
+                        </p>
+
+                    </div>
+
+                    <div class="hero-icon">
+                        🎓
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📚
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Materias
+                            </span>
+
+                            <strong id="totalMaterias">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            👨‍🏫
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Profesores
+                            </span>
+
+                            <strong id="totalProfesores">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Clases
+                            </span>
+
+                            <strong id="totalClases">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✅
+                        </div>
+
+                        <div class="stat-info">
+
+                            <span>
+                                Estado
+                            </span>
+
+                            <strong class="estado-activo">
+                                Activo
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-section">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>
+                                Accesos rápidos
+                            </h2>
+
+                            <p>
+                                Ingresa rápidamente a las funciones principales.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+                        <div
+                            class="quick-card"
+                            onclick="mostrarVista('materias')"
+                        >
+
+                            <div class="quick-icon">
+                                📚
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Materias
+                                </h3>
+
+                                <p>
+                                    Consulta y administra las materias.
+                                </p>
+
+                            </div>
+
+                            <span class="quick-arrow">
+                                →
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="quick-card"
+                            onclick="mostrarVista('profesores')"
+                        >
+
+                            <div class="quick-icon">
+                                👨‍🏫
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Profesores
+                                </h3>
+
+                                <p>
+                                    Administra los profesores del sistema.
+                                </p>
+
+                            </div>
+
+                            <span class="quick-arrow">
+                                →
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="quick-card"
+                            onclick="mostrarVista('itinerario')"
+                        >
+
+                            <div class="quick-icon">
+                                📅
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Itinerario
+                                </h3>
+
+                                <p>
+                                    Organiza tus clases y actividades.
+                                </p>
+
+                            </div>
+
+                            <span class="quick-arrow">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-info">
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            💡
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Organiza tu semestre
+                            </h3>
+
+                            <p>
+                                Mantén tus materias y actividades
+                                académicas organizadas desde un solo lugar.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <div class="info-card-icon">
+                            🔔
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Mantén el control
+                            </h3>
+
+                            <p>
+                                Consulta tu información académica
+                                de manera rápida y sencilla.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section id="materias" class="vista ocultar">
+
+                <!-- ENCABEZADO -->
+
+                <div class="materias-header">
+
+                    <div>
+
+                        <span class="materias-etiqueta">
+                            GESTIÓN ACADÉMICA
+                        </span>
+
+                        <h2>
+                            Materias
+                        </h2>
+
+                        <p>
+                            Administra las materias y asignaciones académicas.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="btnNuevaMateria"
+                        class="btn-principal"
+                        onclick="abrirFormularioMateria()"
+                    >
+                        + Nueva materia
+                    </button>
+
+                </div>
+
+
+                <div class="materias-filtros">
+
+                    <div class="buscador-materias">
+
+                        <span>
+                            🔎
+                        </span>
+
+                        <input
+                            type="text"
+                            id="buscarMateria"
+                            placeholder="Buscar por nombre, código o profesor..."
+                            oninput="filtrarMaterias()"
+                        >
+
+                    </div>
+
+
+                    <div class="filtro-semestre">
+
+                        <select
+                            id="filtroSemestre"
+                            onchange="filtrarMaterias()"
+                        >
+
+                            <option value="">
+                                Todos los semestres
+                            </option>
+
+                            <option value="1">Semestre 1</option>
+                            <option value="2">Semestre 2</option>
+                            <option value="3">Semestre 3</option>
+                            <option value="4">Semestre 4</option>
+                            <option value="5">Semestre 5</option>
+                            <option value="6">Semestre 6</option>
+                            <option value="7">Semestre 7</option>
+                            <option value="8">Semestre 8</option>
+                            <option value="9">Semestre 9</option>
+                            <option value="10">Semestre 10</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="formularioMateria"
+                    class="formulario ocultar"
+                >
+
+                    <div class="formulario-titulo">
+
+                        <div>
+
+                            <span class="formulario-etiqueta">
+                                NUEVO REGISTRO
+                            </span>
+
+                            <h2 id="tituloFormulario">
+                                Crear materia
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="materiaForm">
+
+                        <input
+                            type="hidden"
+                            id="materiaId"
+                        >
+
+
+                        <div class="form-grid">
+
+                            <div>
+
+                                <label for="nombreMateria">
+                                    Nombre de la materia
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nombreMateria"
+                                    placeholder="Ej. Genética"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="codigoMateria">
+                                    Código
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="codigoMateria"
+                                    placeholder="Ej. GEN-101"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="semestreMateria">
+                                    Semestre
+                                </label>
+
+                                <select
+                                    id="semestreMateria"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Seleccione
+                                    </option>
+
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="profesorMateria">
+                                    Profesor asignado
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profesorMateria"
+                                    placeholder="Nombre del profesor"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="correoProfesor">
+                                    Correo del profesor
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="correoProfesor"
+                                    placeholder="profesor@gmail.com"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="programaMateria">
+                                    Programa
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="programaMateria"
+                                    value="Ingeniería Multimedia"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="creditosMateria">
+                                    Créditos
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="creditosMateria"
+                                    min="1"
+                                    placeholder="Ej. 3"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="grupoMateria">
+                                    Grupo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="grupoMateria"
+                                    placeholder="Ej. A"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="botones-formulario">
+
+                            <button
+                                type="submit"
+                                class="btn-principal"
+                            >
+                                Guardar materia
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="cerrarFormularioMateria()"
+                                class="btn-secundario"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="materias-resumen">
+
+                    <div>
+
+                        <span>
+                            Materias registradas
+                        </span>
+
+                        <strong id="contadorMaterias">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="materias-linea"></div>
+
+                    <span id="textoFiltroMaterias">
+                        Mostrando todas las materias
+                    </span>
+
+                </div>
+
+
+                <!-- TARJETAS DE MATERIAS -->
+
+                <div
+                    id="contenedorMaterias"
+                    class="materias-grid"
+                >
+                </div>
+
+
+                <!-- SIN RESULTADOS -->
+
+                <div
+                    id="sinMaterias"
+                    class="sin-materias ocultar"
+                >
+
+                    <div class="sin-materias-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        No se encontraron materias
+                    </h3>
+
+                    <p>
+                        Intenta cambiar el término de búsqueda
+                        o el semestre seleccionado.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section
+                id="profesores"
+                class="vista ocultar"
+            >
+
+
+                <div class="materias-header">
+
+                    <div>
+
+                        <span class="materias-etiqueta">
+                            GESTIÓN ACADÉMICA
+                        </span>
+
+                        <h2>
+                            Profesores
+                        </h2>
+
+                        <p>
+                            Administra los profesores registrados en la plataforma.
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="btnNuevoProfesor"
+                        class="btn-principal"
+                        onclick="abrirFormularioProfesor()"
+                    >
+                        + Nuevo profesor
+                    </button>
+
+                </div>
+
+
+                <!-- BUSCADOR -->
+
+                <div class="materias-filtros">
+
+                    <div class="buscador-materias">
+
+                        <span>
+                            🔎
+                        </span>
+
+                        <input
+                            type="text"
+                            id="buscarProfesor"
+                            placeholder="Buscar por nombre, correo o documento..."
+                            oninput="filtrarProfesores()"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORMULARIO PROFESOR -->
+
+                <div
+                    id="formularioProfesor"
+                    class="formulario ocultar"
+                >
+
+                    <div class="formulario-titulo">
+
+                        <div>
+
+                            <span class="formulario-etiqueta">
+                                NUEVO REGISTRO
+                            </span>
+
+                            <h2 id="tituloFormularioProfesor">
+                                Crear profesor
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="profesorForm">
+
+                        <input
+                            type="hidden"
+                            id="profesorId"
+                        >
+
+
+                        <div class="form-grid">
+
+                            <div>
+
+                                <label for="nombreProfesor">
+                                    Nombre completo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nombreProfesor"
+                                    placeholder="Ej. Juan Pérez"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="correoProfesorRegistro">
+                                    Correo electrónico
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="correoProfesorRegistro"
+                                    placeholder="profesor@gmail.com"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="documentoProfesor">
+                                    Documento
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="documentoProfesor"
+                                    placeholder="Número de documento"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="telefonoProfesor">
+                                    Teléfono
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="telefonoProfesor"
+                                    placeholder="Ej. 3001234567"
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="especialidadProfesor">
+                                    Especialidad
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="especialidadProfesor"
+                                    placeholder="Ej. Ingeniería de Software"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="estadoProfesor">
+                                    Estado
+                                </label>
+
+                                <select
+                                    id="estadoProfesor"
+                                    required
+                                >
+
+                                    <option value="Activo">
+                                        Activo
+                                    </option>
+
+                                    <option value="Inactivo">
+                                        Inactivo
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="botones-formulario">
+
+                            <button
+                                type="submit"
+                                class="btn-principal"
+                            >
+                                Guardar profesor
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="cerrarFormularioProfesor()"
+                                class="btn-secundario"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- RESUMEN -->
+
+                <div class="materias-resumen">
+
+                    <div>
+
+                        <span>
+                            Profesores registrados
+                        </span>
+
+                        <strong id="contadorProfesores">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="materias-linea"></div>
+
+                    <span id="textoFiltroProfesores">
+                        Mostrando todos los profesores
+                    </span>
+
+                </div>
+
+
+                <!-- TARJETAS DE PROFESORES -->
+
+                <div
+                    id="contenedorProfesores"
+                    class="profesores-grid"
+                >
+                </div>
+
+
+                <!-- SIN RESULTADOS -->
+
+                <div
+                    id="sinProfesores"
+                    class="sin-profesores ocultar"
+                >
+
+                    <div class="sin-materias-icon">
+                        👨‍🏫
+                    </div>
+
+                    <h3>
+                        No se encontraron profesores
+                    </h3>
+
+                    <p>
+                        Intenta cambiar el término de búsqueda
+                        o registra un nuevo profesor.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <section
+                id="itinerario"
+                class="vista ocultar"
+            >
+
+                <div class="materias-header">
+
+                    <div>
+
+                        <span class="materias-etiqueta">
+                            PLANIFICACIÓN ACADÉMICA
+                        </span>
+
+                        <h2>
+                            Itinerario de clases
+                        </h2>
+
+                        <p>
+                            Organiza y administra las clases de cada materia.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn-principal"
+                        onclick="abrirFormularioItinerario()"
+                    >
+                        + Agregar clase
+                    </button>
+
+                </div>
+
+
+                <!-- FORMULARIO ITINERARIO -->
+
+                <div
+                    id="formularioItinerario"
+                    class="formulario ocultar"
+                >
+
+                    <div class="formulario-titulo">
+
+                        <div>
+
+                            <span class="formulario-etiqueta">
+                                NUEVO REGISTRO
+                            </span>
+
+                            <h2>
+                                Registrar clase
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="itinerarioForm">
+
+                        <input
+                            type="hidden"
+                            id="itinerarioId"
+                        >
+
+
+                        <div class="form-grid">
+
+                            <div>
+
+                                <label for="itinerarioMateria">
+                                    Materia
+                                </label>
+
+                                <select
+                                    id="itinerarioMateria"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Seleccione una materia
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="fechaClase">
+                                    Fecha
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="fechaClase"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="temaClase">
+                                    Tema
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="temaClase"
+                                    placeholder="Tema de la clase"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="actividadClase">
+                                    Actividad
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="actividadClase"
+                                    placeholder="Actividad programada"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="observacionesClase">
+                                    Observaciones
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="observacionesClase"
+                                    placeholder="Observaciones adicionales"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="botones-formulario">
+
+                            <button
+                                type="submit"
+                                class="btn-principal"
+                            >
+                                Guardar
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="cerrarFormularioItinerario()"
+                                class="btn-secundario"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- TABLA ITINERARIO -->
+
+                <div class="tabla-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Materia
+                                </th>
+
+                                <th>
+                                    Tema
+                                </th>
+
+                                <th>
+                                    Actividad
+                                </th>
+
+                                <th>
+                                    Observaciones
+                                </th>
+
+                                <th>
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="tablaItinerario">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+    <script src="Vs/app.js"></script>
+
+</body>
+
+</html>
